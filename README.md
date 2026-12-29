@@ -254,9 +254,9 @@ Ans: 技术上不可行，macOS 上 OneNote 是沙盒应用，没有 COM，也�
 
 | 维度 | 声明 | 说明 |
 |---|---|---|
-| Node.js | `engines.node: ">=22.19.0"` | 与 DSH 桌面版自带运行时一致（随包 Node **24.18.1**，`libreoffice-kit` 要求 `>=22.19.0`）。`.github/workflows/node.js.yml` 的 CI 矩阵与之下限一致 |
-| DSH | `engines.dsh: ">=0.2.0-rc.2 <0.3.0"`，同时在 `dsh.compatibility.dsh` 里重复声明同一范围 | 范围与逐版本声明必须一致；有精确记录的版本以 `dshReleases` 为准 |
-| 逐版本记录 | `dsh.compatibility.dshReleases`：`0.2.0-rc.2 = compatible`（本机验证环境），`0.2.1-alpha.1/2/3 = unknown`（尚未验证），`0.1.x` 与 `rc.7/rc.8 = incompatible` | **范围命中不等于运行验收**：未经一次性 Profile 实测的版本一律记 `unknown`，不写成 `compatible` |
+| Node.js | `engines.node: ">=22.19.0"` | 与 DSH 桌面版自带运行时一致（本次 DSH 0.4.0-rc.1 验证环境为 Node **24.22.3**，`libreoffice-kit` 要求 `>=22.19.0`）。`.github/workflows/node.js.yml` 的 CI 矩阵与之下限一致 |
+| DSH | `engines.dsh: ">=0.4.0-rc.1 <0.5.0-0"`，同时在 `dsh.compatibility.dsh` 里重复声明同一范围 | 范围与逐版本声明必须一致；有精确记录的版本以 `dshReleases` 为准。本次 0.4 适配版本为 `1.0.2` |
+| 逐版本记录 | `dsh.compatibility.dshReleases`：`0.4.0-rc.1 = compatible`（2026-12-29 隔离 Profile 实测），`0.2.0-rc.2 = compatible`（上游原验证环境），`0.2.1-alpha.1/2/3 = unknown`（尚未验证），`0.1.x` 与 `rc.7/rc.8 = incompatible` | **范围命中不等于运行验收**：未经一次性 Profile 实测的版本一律记 `unknown`，不写成 `compatible`。`0.4.0-rc.1` 已验证安装/激活、health、models、start/clear/review 与客户端面板；真实音频和模型调用需在已配置麦克风与模型的桌面环境验收 |
 | 插件形态 | Host 半 + 浏览器半（`dsh.client.platform: web`），Bundle 入口 ID `lecture-copilot` | 不加载、不禁用、不替换任何 `@deepseek-ai/*` 官方组件 |
 | 平台 | Windows (功能完整)；macOS/Linux 可录音、识别、翻译、生成笔记，**OneNote 导出不可用** | / |
 

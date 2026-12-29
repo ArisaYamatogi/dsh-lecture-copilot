@@ -1,6 +1,6 @@
 {
   "name": "dsh-lecture-copilot-plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Lecture Copilot: live English lecture capture with real-time Chinese translation and an automatic logic-chain / knowledge-point review",
   "repository": {
@@ -45,7 +45,7 @@
   "license": "GPL-3.0",
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -60,7 +60,7 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.2 <0.3.0",
+      "dsh": ">=0.4.0-rc.1 <0.5.0-0",
       "dshReleases": {
         "rc.7": "incompatible",
         "rc.8": "incompatible",
@@ -73,7 +73,8 @@
         "0.2.0-rc.2": "compatible",
         "0.2.1-alpha.1": "unknown",
         "0.2.1-alpha.2": "unknown",
-        "0.2.1-alpha.3": "unknown"
+        "0.2.1-alpha.3": "unknown",
+        "0.4.0-rc.1": "compatible"
       }
     }
   }
